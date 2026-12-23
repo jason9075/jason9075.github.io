@@ -1,8 +1,11 @@
 import { DEMOS, GROUPS } from '../../data/demos.js';
 import { THUMBS } from '../../data/thumbs.js';
+import { SKILL_TREES } from '../../data/skill-trees.js';
 
 const ARROW_SVG = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>`;
 const EXTERNAL_SVG = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>`;
+
+const TREE_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12"/><path d="M5 16.5V12h14v4.5"/></svg>`;
 
 let state = { q: '', activeGroup: 'all' };
 
@@ -53,6 +56,19 @@ function renderCard(d, q) {
         <span style="margin-left:auto;opacity:.6">${EXTERNAL_SVG}</span>
       </div>
     </article>`;
+}
+
+function renderSkillTrees() {
+  document.getElementById('skill-tree-list').innerHTML = SKILL_TREES.map(t => `
+    <a class="skill-tree" href="${esc(t.href)}" target="_blank" rel="noopener">
+      <span class="skill-tree-icon" style="color:${t.color}">${TREE_SVG}</span>
+      <span class="skill-tree-text">
+        <span class="skill-tree-name">${esc(t.title)}</span>
+        <span class="skill-tree-desc">${esc(t.desc)}</span>
+      </span>
+      <span class="skill-tree-arrow">${EXTERNAL_SVG}</span>
+    </a>`
+  ).join('');
 }
 
 function renderSection(g, items, total, idx, q) {
@@ -192,5 +208,6 @@ export function initGallery() {
     }
   });
 
+  renderSkillTrees();
   render();
 }

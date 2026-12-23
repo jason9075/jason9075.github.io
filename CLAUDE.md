@@ -24,6 +24,7 @@ src/
   data/
     demos.js                 # DEMOS array + GROUPS array
     thumbs.js                # THUMBS object: slug → (accent) => SVG string
+    skill-trees.js           # SKILL_TREES array (links shown in the hero)
   pages/
     header/header.html       # <header> fragment (hero, search, filter chips)
     main/main.html           # <main> fragment (compass rail + content div)
@@ -80,6 +81,10 @@ Edit both constants in `src/data/demos.js`:
 ```
 
 `short` is shown in the compass rail and card overlay badge. `color` is passed as `accent` to thumbnail generators.
+
+## How to add a new skill tree
+
+Add `{ slug, title, desc, href, color }` to `SKILL_TREES` in `src/data/skill-trees.js`. It appears in the hero's Skill Trees block, which is independent of search and group filters.
 
 ## Render pipeline
 

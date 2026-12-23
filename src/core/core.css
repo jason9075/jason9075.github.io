@@ -119,6 +119,51 @@ button { background: none; border: 0; color: inherit; cursor: pointer; font: inh
   line-height: 1.55;
 }
 
+/* ── Skill trees ────────────────────────────────────────── */
+.skill-trees { margin-bottom: 2rem; }
+.skill-trees-title {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--n4);
+  margin-bottom: 0.6rem;
+}
+.skill-tree-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.skill-tree {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 360px;
+  max-width: 100%;
+  padding: 0.7rem 0.9rem;
+  background: var(--n1);
+  border: 1px solid var(--n2);
+  border-radius: 8px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.skill-tree:hover { border-color: var(--n9); background: var(--n2); }
+.skill-tree-icon, .skill-tree-arrow { display: flex; flex-shrink: 0; }
+.skill-tree-arrow { margin-left: auto; color: var(--n8); }
+.skill-tree-text { min-width: 0; }
+.skill-tree-name, .skill-tree-desc { display: block; }
+.skill-tree-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--n6);
+  line-height: 1.35;
+}
+.skill-tree-desc {
+  font-size: 0.78rem;
+  color: var(--n4);
+  line-height: 1.45;
+}
+
 /* ── Search ─────────────────────────────────────────────── */
 .search-row {
   display: flex;
