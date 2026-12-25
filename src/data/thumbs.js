@@ -1,4 +1,51 @@
 export const THUMBS = {
+  'squish-lab': (accent) => {
+    const STEP = 20, FLOOR = 160;
+    const WATER = '#81A1C1', JELLY = '#BF616A', SNOW = '#ECEFF4';
+    // repeatable jitter, so the particles look loose but never change between renders
+    const jit = (i, k) => (Math.abs(Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 - 0.5) * 2;
+    const dot = (x, y, color, r = 2.6) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${color}"/>`;
+    const grid = Array.from({ length: 15 }, (_, i) => `<line x1="${20 + i * STEP}" y1="0" x2="${20 + i * STEP}" y2="180"/>`).join('')
+      + Array.from({ length: 8 }, (_, j) => `<line x1="0" y1="${20 + j * STEP}" x2="320" y2="${20 + j * STEP}"/>`).join('');
+    let dots = '';
+    // water: a sloshing pool, higher against the left wall
+    for (let x = 4, i = 0; x < 320; x += 6.5)
+      for (let y = FLOOR - 4; y > 134 - 34 * Math.exp(-x / 40) + 5 * Math.sin(x / 22); y -= 6.5, i++)
+        dots += dot(x + jit(i, 1) * 1.3, y + jit(i, 2) * 1.3, WATER);
+    // jelly: a tilted, sheared block
+    const a = -0.28, c = Math.cos(a), s = Math.sin(a);
+    let jelly = '';
+    for (let u = -5; u <= 5; u++)
+      for (let v = -5; v <= 5; v++) {
+        const lx = u * 6.2 + v * 1.1, ly = v * 5.8;
+        jelly += dot(138 + c * lx - s * ly, 98 + s * lx + c * ly, JELLY);
+      }
+    // snow: a falling ball shedding a few grains
+    let snow = '';
+    for (let u = -5, i = 0; u <= 5; u++)
+      for (let v = -5; v <= 5; v++, i++)
+        if (u * u + v * v <= 26) snow += dot(236 + u * 6 + jit(i, 3) * 1.4, 58 + v * 6 + jit(i, 4) * 1.4, SNOW);
+    [[206, 22], [216, 12], [240, 10], [262, 18], [198, 36], [272, 30]].forEach(([x, y]) => { snow += dot(x, y, SNOW, 1.8); });
+    // one snow particle and the 3×3 grid nodes it talks to
+    const px = 236, py = 58;
+    const stencil = [220, 240, 260].flatMap((x) => [40, 60, 80].map((y) => {
+      const w = Math.max(0.12, 1 - Math.hypot(x - px, y - py) / 36);
+      return `<line x1="${px}" y1="${py}" x2="${x}" y2="${y}" stroke="${accent}" stroke-width="1"/>
+        <circle cx="${x}" cy="${y}" r="${(2 + 5 * w).toFixed(1)}" fill="${accent}" stroke="#2E3440" stroke-width="1"/>`;
+    })).join('');
+    return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+      <rect width="320" height="180" fill="#2E3440"/>
+      <g stroke="#434C5E" stroke-width="0.7">${grid}</g>
+      <g opacity="0.9">${dots}</g>
+      <g>${jelly}</g>
+      <g opacity="0.85">${snow}</g>
+      ${stencil}
+      <circle cx="${px}" cy="${py}" r="3" fill="#EBCB8B" stroke="#2E3440" stroke-width="1"/>
+      <line x1="0" y1="${FLOOR}" x2="320" y2="${FLOOR}" stroke="#4C566A" stroke-width="1.5"/>
+      <text x="306" y="174" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8" fill="${accent}" opacity="0.8">particles ⇄ grid</text>
+    </svg>`;
+  },
+
   'cpp-smart-pointer': (accent) => {
     const mono = 'font-family="JetBrains Mono, monospace"';
     const ptr = (y, label) => `

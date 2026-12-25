@@ -1,5 +1,13 @@
 export const DEMOS = [
   {
+    slug: 'squish-lab',
+    group: '3d',
+    title: 'Squish Lab',
+    desc: 'Learn the Material Point Method (MPM) by squishing jelly, scooping snow, and splashing water. Seven hands-on lessons with a live 2D simulation, plus a free-play sandbox. English / 繁體中文.',
+    href: 'https://jason9075.github.io/squish-lab/',
+    tags: ['three.js', 'simulation', 'mpm', 'tutorial'],
+  },
+  {
     slug: 'esp32-overview',
     group: 'electronics',
     title: 'ESP32 NodeMCU-32S — Hardware Explorer',
